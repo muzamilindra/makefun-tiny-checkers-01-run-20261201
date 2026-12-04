@@ -1,135 +1,271 @@
-import os,json
-from http.client import HTTPConnection as H
-from urllib.parse import urlsplit as U
+import os, json, sys
+from http.client import HTTPConnection
+from urllib.parse import urlsplit
+
+BUDGET = int(os.environ.get("CK_BUDGET", "20000"))
+
+XY = [((i % 4) * 2 + (i >> 2 & 1), i >> 2) for i in range(32)]
+IX = {(x, y): y * 4 + (x >> 1) for y in range(8) for x in range(8) if (x + y) % 2 == 0}
+NM = []
+for i, (x, y) in enumerate(XY):
+    NM.append(tuple((dx, dy, IX.get((x + dx, y + dy)), IX.get((x + 2 * dx, y + 2 * dy)))
+                    for dx in (-1, 1) for dy in (-1, 1)))
+# per-square move tables by piece kind: men up / men down / kings
+TB = []
+TW = []
+TK = []
+for i, (x, y) in enumerate(XY):
+    tb, tw, tk = [], [], []
+    for dx, dy, a, c in NM[i]:
+        if a is None:
+            continue
+        tk.append((a, c))
+        if dy == 1:
+            tb.append((a, c))
+        else:
+            tw.append((a, c))
+    TB.append(tuple(tb))
+    TW.append(tuple(tw))
+    TK.append(tuple(tk))
+CROWN = [7 if XY[i][1] == 0 else 0 if XY[i][1] == 7 else -1 for i in range(32)]
+
+def parse(pos):
+    f = pos.split()
+    b = [{"b": 1, "B": 2, "w": -1, "W": -2}.get(c, 0) for c in f[0]]
+    return b, (1 if f[1] == "b" else -1), int(f[2])
+
+def chain(b, i, p, path, k):
+    res = []
+    for a, c in TK[i] if k else (TB[i] if p > 0 else TW[i]):
+        if c is None:
+            continue
+        if b[a] * p < 0 and b[c] == 0:
+            nb = b[:]
+            nb[i] = 0
+            nb[a] = 0
+            cr = not k and XY[c][1] == (7 if p > 0 else 0)
+            nb[c] = (2 if p > 0 else -2) if cr else p
+            if cr:
+                res.append((nb, path + (c,), 1))
+            else:
+                sub = chain(nb, c, p, path + (c,), k)
+                res += sub if sub else [(nb, path + (c,), 1)]
+    return res
+
+def gen(b, s):
+    caps = []
+    steps = []
+    for i in range(32):
+        p = b[i]
+        if p * s <= 0:
+            continue
+        k = abs(p) == 2
+        cr0 = 7 if p > 0 else 0
+        for a, c in TK[i] if k else (TB[i] if p > 0 else TW[i]):
+            if c is not None and b[a] * p < 0 and b[c] == 0:
+                nb = b[:]
+                nb[i] = 0
+                nb[a] = 0
+                cr = not k and XY[c][1] == cr0
+                nb[c] = (2 if p > 0 else -2) if cr else p
+                if cr:
+                    caps.append((nb, (i, c), 1))
+                else:
+                    sub = chain(nb, c, p, (i, c), k)
+                    caps += sub if sub else [(nb, (i, c), 1)]
+            elif b[a] == 0:
+                nb = b[:]
+                nb[i] = 0
+                cr = not k and XY[a][1] == cr0
+                nb[a] = (2 if p > 0 else -2) if cr else p
+                steps.append((nb, (i, a), 0))
+    return caps or steps
+
+ADV = (0, 2, 5, 9, 14, 20, 27, 35)
+
+def ev(b, s):
+    sc = 0
+    md = 0
+    tot = 0
+    for i in range(32):
+        p = b[i]
+        if p == 0:
+            continue
+        x, y = XY[i]
+        tot += 1
+        if p > 0:
+            md += 1
+            if p == 2:
+                v = 168
+                if 1 <= x <= 6 and 1 <= y <= 6:
+                    v += 8
+                if x == 0 or x == 7:
+                    v -= 10
+            else:
+                v = 100 + ADV[y]
+                if y == 0:
+                    v += 10
+                if x == 0 or x == 7:
+                    v -= 9
+                elif 1 <= x <= 6 and 2 <= y <= 4:
+                    v += 5
+            sc += v
+        else:
+            md -= 1
+            if p == -2:
+                v = 168
+                if 1 <= x <= 6 and 1 <= y <= 6:
+                    v += 8
+                if x == 0 or x == 7:
+                    v -= 10
+            else:
+                v = 100 + ADV[7 - y]
+                if y == 7:
+                    v += 10
+                if x == 0 or x == 7:
+                    v -= 9
+                elif 1 <= x <= 6 and 3 <= y <= 5:
+                    v += 5
+            sc -= v
+    sc += md * (24 - tot) // 5
+    return (sc + 3) * s
+
+MATE = 8000
+INF = 99999
+
+class Cut(Exception):
+    pass
+
+TT = {}
+KILL = {}
+HIST = {}
+N = [0, 0]
+
+def ab(b, s, d, a, be, quiet, ply):
+    N[0] += 1
+    if N[0] > N[1]:
+        raise Cut
+    if quiet >= 40:
+        return 0
+    key = (tuple(b), s)
+    e = TT.get(key)
+    ttm = None
+    if e is not None:
+        ttm = e[3]
+        if e[0] >= d:
+            f, v = e[1], e[2]
+            if f == 0:
+                return v
+            if f == 1 and v >= be:
+                return v
+            if f == 2 and v <= a:
+                return v
+    ms = gen(b, s)
+    if not ms:
+        return -MATE + ply
+    cap = ms[0][2]
+    if d <= 0 and not cap:
+        return ev(b, s)
+    if len(ms) == 1:
+        nb, path, c = ms[0]
+        if c:
+            return -ab(nb, -s, d, -be, -a, 1, ply + 1)
+        return -ab(nb, -s, d - 1, -be, -a, quiet + 1, ply + 1)
+    km = KILL.get(ply)
+    ordm = []
+    for nb, path, c in ms:
+        v = 100 * c + (len(path) if c else 0)
+        if path == ttm:
+            v += 5000
+        elif path == km:
+            v += 400
+        else:
+            v += HIST.get(path, 0)
+        ordm.append((v, nb, path, c))
+    ordm.sort(key=lambda t: -t[0])
+    best = -INF
+    bm = None
+    alpha0 = a
+    first = True
+    for v0, nb, path, c in ordm:
+        q = 0 if c else quiet + 1
+        if first:
+            v = -ab(nb, -s, d - 1, -be, -a, q, ply + 1)
+            first = False
+        else:
+            v = -ab(nb, -s, d - 1, -a - 1, -a, q, ply + 1)
+            if a < v < be:
+                v = -ab(nb, -s, d - 1, -be, -a, q, ply + 1)
+        if v > best:
+            best = v
+            bm = path
+            if v > a:
+                a = v
+                if a >= be:
+                    if not c:
+                        KILL[ply] = path
+                        HIST[path] = HIST.get(path, 0) + d * d
+                    break
+    f = 0 if alpha0 < best < be else (1 if best >= be else 2)
+    TT[key] = (d, f, best, bm)
+    return best
+
+def best(b, s, budget, nc):
+    N[1] = budget
+    N[0] = 0
+    bst = None
+    ms = gen(b, s)
+    if len(ms) == 1:
+        return ms[0][1]
+    e = TT.get((tuple(b), s))
+    if e is not None and e[3] is not None:
+        ms = [m for m in ms if m[1] == e[3]] + [m for m in ms if m[1] != e[3]]
+    for d in range(1, 40):
+        try:
+            a = -INF
+            cur = None
+            for nb, path, c in ms:
+                N[0] += 1
+                if N[0] > N[1]:
+                    raise Cut
+                v = -ab(nb, -s, d - 1, -INF, -a, 1 if c else nc + 1, 1)
+                if v > a:
+                    a = v
+                    cur = (nb, path, c)
+            bst = cur[1]
+            ms = [cur] + [m for m in ms if m[1] != cur[1]]
+        except Cut:
+            break
+    return bst
+
+F = "abcdefgh"
+
+def name(i):
+    x, y = XY[i]
+    return F[x] + str(y + 1)
 
 def main():
- B=int(os.environ.get("CK_BUDGET","20000"))
- X=[(i%4*2+(i>>2&1),i>>2)for i in range(32)]
- I={(x,y):y*4+(x>>1)for y in range(8)for x in range(8)if(x+y)%2==0}
- N=[tuple((dx,dy,I.get((x+dx,y+dy)),I.get((x+2*dx,y+2*dy)))for dx in(-1,1)for dy in(-1,1))for x,y in X]
- TB=[tuple((a,c)for dx,dy,a,c in n if a!=None and dy>0)for n in N]
- TW=[tuple((a,c)for dx,dy,a,c in n if a!=None and dy<0)for n in N]
- TK=[tuple((a,c)for dx,dy,a,c in n if a!=None)for n in N]
- A=(0,2,5,9,14,20,27,35)
- def gen(b,s):
-  C=[];P=[]
-  for i in range(32):
-   p=b[i]
-   if p*s<=0:continue
-   k=abs(p)==2;r=7 if p>0 else 0
-   for a,c in TK[i] if k else(TB[i] if p>0 else TW[i]):
-    if c!=None and b[a]*p<0 and b[c]==0:
-     n=b[:];n[i]=0;n[a]=0;t=X[c][1]==r
-     v=(2 if p>0 else -2)if(not k and t)else p
-     n[c]=v
-     if t:C.append((n,(i,c),1))
-     else:
-      q=ch(n,c,p,(i,c),k)
-      C+=q if q else[(n,(i,c),1)]
-    elif b[a]==0:
-     n=b[:];n[i]=0
-     n[a]=(2 if p>0 else -2)if(not k and X[a][1]==r)else p
-     P.append((n,(i,a),0))
-  return C or P
- def ch(n,i,p,t,k):
-  o=[]
-  for a,c in TK[i]if k else(TB[i]if p>0 else TW[i]):
-   if c==None or n[a]*p>=0 or n[c]!=0:continue
-   m=n[:];m[i]=0;m[a]=0;t2=X[c][1]==(7 if p>0 else 0)
-   m[c]=(2 if p>0 else -2)if(not k and t2)else p
-   if t2:o.append((m,t+(c,),1))
-   else:
-    q=ch(m,c,p,t+(c,),k)
-    o+=q if q else[(m,t+(c,),1)]
-  return o
- def ev(b,s):
-  v=0;m=0;z=0
-  for i in range(32):
-   p=b[i]
-   if p==0:continue
-   x,y=X[i];z+=1
-   if abs(p)==2:
-    w=169+(8 if 1<=x<=6 and 1<=y<=6 else 0)-(10 if x in(0,7)else 0)
-   else:
-    y2=y if p>0 else 7-y
-    w=100+A[y2]+(10 if y2==0 else 0)-(9 if x in(0,7)else 5 if 2<=y2<=4 else 0)
-   if p>0:m+=1;v+=w
-   else:m-=1;v-=w
-  return (v+m*(24-z)//5+3)*s
- T={};K={};HS={};NN=[0,0]
- def ab(b,s,d,a,be,q,pl):
-  NN[0]+=1
-  if NN[0]>NN[1]:raise X0
-  if q>=40:return 0
-  k=(tuple(b),s);e=T.get(k);tm=None
-  if e:
-   tm=e[3]
-   if e[0]>=d:
-    f,v=e[1],e[2]
-    if f==0:return v
-    if f==1 and v>=be:return v
-    if f==2 and v<=a:return v
-  ms=gen(b,s)
-  if not ms:return -8000+pl
-  c0=ms[0][2]
-  if d<=0 and not c0:return ev(b,s)
-  if len(ms)==1:
-   n,t,c=ms[0]
-   return -ab(n,-s,d if c else d-1,-be,-a,1 if c else q+1,pl+1)
-  km=K.get(pl);o=[]
-  for n,t,c in ms:
-   v=100*c+(len(t) if c else 0)
-   v+=5000 if t==tm else 400 if t==km else HS.get(t,0)
-   o.append((v,n,t,c))
-  o.sort(key=lambda z:-z[0])
-  be0=a;f3=True;bv=-99999;bm=None
-  for v0,n,t,c in o:
-   if f3:
-    v=-ab(n,-s,d-1,-be,-a,0 if c else q+1,pl+1);f3=False
-   else:
-    v=-ab(n,-s,d-1,-a-1,-a,0 if c else q+1,pl+1)
-    if a<v<be:v=-ab(n,-s,d-1,-be,-a,0 if c else q+1,pl+1)
-   if v>bv:
-    bv=v;bm=t
-    if v>a:
-     a=v
-     if a>=be:
-      if not c:K[pl]=t;HS[t]=HS.get(t,0)+d*d
-      break
-  T[k]=(d,0 if be0<bv<be else(1 if bv>=be else 2),bv,bm)
-  return bv
- def best(b,s,nc):
-  NN[0]=0;NN[1]=B
-  ms=gen(b,s)
-  if len(ms)==1:return ms[0][1]
-  e=T.get((tuple(b),s))
-  if e and e[3]:ms=[m for m in ms if m[1]==e[3]]+[m for m in ms if m[1]!=e[3]]
-  bt=ms[0][1]
-  for d in range(1,40):
-   try:
-    a=-99999;cur=None
-    for n,t,c in ms:
-     NN[0]+=1
-     if NN[0]>NN[1]:raise X0
-     v=-ab(n,-s,d-1,-99999,-a,1 if c else nc+1,1)
-     if v>a:a=v;cur=(n,t,c)
-    bt=cur[1];ms=[cur]+[m for m in ms if m[1]!=cur[1]]
-   except X0:break
-  return bt
- u=U(os.environ["MAKEFUN_ENV_URL"]);c=H(u.hostname,u.port)
- def po(p,o):
-  c.request("POST",p,json.dumps(o),{"content-type":"application/json"})
-  return json.loads(c.getresponse().read())
- F="abcdefgh"
- while 1:
-  g=po("/game",{})
-  if g.get("status")=="done":break
-  while g.get("status")=="your_move":
-   f=g["position"].split();b=[{"b":1,"B":2,"w":-1,"W":-2}.get(y,0)for y in f[0]]
-   s=1 if f[1]=="b"else -1
-   T.clear();K.clear();HS.clear()
-   t=best(b,s,int(f[2]))
-   v="".join(F[X[i][0]]+str(X[i][1]+1)for i in t)
-   g=po("/move",{"game":g["game"],"move":v if v in g["legal_moves"]else g["legal_moves"][0]})
-class X0(Exception):pass
-if os.environ.get("MAKEFUN_ENV_URL"):main()
+    u = urlsplit(os.environ["MAKEFUN_ENV_URL"])
+    c = HTTPConnection(u.hostname, u.port, timeout=60)
+    H = {"content-type": "application/json"}
+    def post(p, o):
+        c.request("POST", p, json.dumps(o), H)
+        r = c.getresponse()
+        return json.loads(r.read())
+    while True:
+        g = post("/game", {})
+        if g.get("status") == "done":
+            break
+        while g.get("status") == "your_move":
+            b, s, nc = parse(g["position"])
+            TT.clear(); KILL.clear(); HIST.clear()
+            path = best(b, s, BUDGET, nc)
+            mv = "".join(name(i) for i in path)
+            if mv not in g["legal_moves"]:
+                mv = g["legal_moves"][0]
+            g = post("/move", {"game": g["game"], "move": mv})
+        print("game %s: %s %s" % (g.get("game"), g.get("outcome"), g.get("reason")), file=sys.stderr)
+    print("done %s/%s/%s" % (g.get("wins"), g.get("draws"), g.get("losses")), file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
