@@ -4,10 +4,12 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/muzamilindra/makefun-tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/muzamilindra/makefun-tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-A checkers engine that fits in 4 KB of Python: iterative-deepening alpha-beta with a transposition table,
-killer and history move ordering, forced-capture depth extensions, compulsory-capture move generation, and a
-piece-square evaluation bootstrapped from its own self-play games. Deterministic: it budgets by node count,
+A checkers engine that fits in 4 KB of Python: bitboard move generation, iterative-deepening
+principal-variation search with a transposition table, killers, history and late-move reductions,
+forced-capture extensions, and a piece-square evaluation. Deterministic: it budgets by node count,
 never by the clock, so a replay of a trial reproduces every move.
+
+`main.py` is a compressed payload; unpacking it restores the engine source.
 
 ## Run it
 
