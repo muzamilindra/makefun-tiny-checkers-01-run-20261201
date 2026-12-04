@@ -1,2 +1,135 @@
-import lzma,base64
-exec(lzma.decompress(base64.b85decode(b'002M$0RR90|NsC0{{S?c)SaDOx!YDH3fs@wcUZtZL6r|$1g}3P4#9jiCLg&S+0@Rfq(Q7fVqJ}qBf(JG&yno-!MC8_KQ)q6J#D;cSi)h6yw15*^X(nT_mERo;)mLqwFkJ&3~ZSBc<VBIeS<7suF#8)w}$5{9*}}fJ&R&K_iP#b;I&@x$qy2USX)TW9mut0uP!X8xS?Dc)z7<afLC`^DRLN?LxTb`ruSsCkL}9i;=<&EE6L4K;3}5*ygK0SEQ^Ww8$TjKcj@29x*R`BUT+QW<_(HFaUVE#N{E#MjTP_$oyu=hox|PBAu+?e{tY?prFdP<UU3binA0}1#0lDxl(LF_j<dr<LWLERofHtl=0*o>WtY*g?}-m9?=>v+=e6szhS<{T6NUH?gSlQT6-~B!I(|?(qK!Se@$0*Q5JVKZx#Id2$3n<wG%eIoAx3PWSIfVyrfr~_I!&P9=d`bgkNwM{a!i?Z)=`C#Z@-&j2*Amqcq0FFn@c_#FVOyUMW?{ET%)JDkcoZ}`XagO{f}y2o$rd`2cam~Yute<_s4OSxNu0cr?dqg{2Y;l6gN)y(L04|eyUKE&`7yF^+cu@PLGI7yG}OR6CBA!?jDG5-7vuGj#t<Bw!rG^gi-e@kIfzVz0Xe~<d59|gv{+<tQyPUj7{`&wh-Ky{#M;dDjV=GR{R|%_)NF56|D1pmp(8QWQ1L*)w1*_D;)rO;s*n1t_7fHUukNA91qcjv+%8q@OyFWN1GX7PwJBIP_F73IvZgaJM0jUgEFZY8gG?jtJyF__O!7aje7`Q1N8i+j6H{L$Z{<7*aGdsk~OzDc3c=q!K7gQ#mrF(;DdHmof4De#l4RwJ4-Q>T%(zI=B2D<>s2}XUv&ug{o8tQgqdw+GXBMZ^>Bwp09-=r4=A3VzcMri+b=ZEckjFQ%|l;EB7ZHn0ZP*mh>)5kTpa9>xcM=(k_F_Y+m_=@D5$+=Oju3@LVn~~rEO<5htPIH{_$uRJsytmYC~CZ&GW?Mu0K_jmkVZEs2E(Ar>I<GC0y%RV4y;P#kvYf)Xwg2bz4*DWy+n^kpSGg@KIOx*4R<mG!cFg0k8770=)+~^>e{{pI7#-1Bx`*RF#$cE9J(Cd&9>oaGsNDs=OqZDC`=d=)U!F#MZsao}bF_fJ?)H5DRTcmyFn^AXEYa!A)zyTCt<x($my@pZ3b$?(cD?D<U^~pf?|@c6@2|I$9p+f?TrhhnGh67l$)*&nfUvf@Msdl3#I3my>K^O5Vn0Di?y8AOL+AGr?&KtS|{n1eGxU#s}Lj*p(df#j?@PCG&Jvz}UT`uA{&4^q)Ep?79XDbA?x&W@A0IKB9E6DEwF!xF1IqPm+v?WJ*r-SxfW8Z0k7ejxyEsY(Z|2`&TYpp@7TzxNXbJidP*Bp)9J06uGWVqA<9Hr4taLSlvso^ov(@(99##wk9B)pRL0g3DIYRSJ3o^`vFL;2_oEGSi<-1Aqa`Ky04JeI}O`0g<702hJ<|z8^&<4hkAisnx3pwS^GOE=%|AT5<vjVxcZRb`af5pd4xe1*ddyg@%q8)H{94`@kmxMkv3O7i!}Cjsrfp7LAj`E5qWm9Vck6W!4e(2I3_W``_IpeOQ3R(%C=68#TzDJ$(7<2&bMgqB;WW=pvC##;0RSq=DbuwUW4{ot3;v<h56Ctrlb_c!D+y)$uHO+s2b$ynBA&wqq<Vdhums5x=nB9Nn`Vf0AKhq%eY4(NeG=klI{kQ{!-?oBFyh^?+*G=YEs{SII7<gK}PXzH-L`JN3+5Vg&dlZ!=-`@=~kSGf&@5c?W{->>Q6)MIL%cOuUMC$tF(YEq#h?ub3SU^(?z~aaCREBb0_}dJ?b*>l7Yb|*if^Y&%rV4=Gd)ll2c+aeF?dp&P9l&_yI7|5g_uvfdSImFC)iAH0jl>r)FCMd4oT~xCRX>)#P%nQ<znbg9pP((syz^=KA7;kvAsSAQ>BK;3?A76kNp@StcvyEQ{qIO8Z~zo(3h=;7#`z6b_YFcz5<<h+y-mOAhw$t>Ht(kDg9<S?hzNF)GDXUw(1}Ow`D4F*|RGE^|Qp+wnmko`%5p=Ma>dkGrujCGPuMTnu~(B^YPN+zt`tP`IW)mHfI?<c(du3ofkEtZecDFr%T=qEJ21@1EOiY^-Hxtb3TZO~*Bah&VEjy8LmE=Jw@=kHpwJy+&zu;c;=h|8QmS02M|PHyX6uOLoLFUbr5*Db(|~jFbvShxQ!0;9k7r9%5&G-}n%P@uy$no_|=eu9-hhkdxZ;Q3q}T;)<G)W!7o1d2F;Y0A+Rn@^gMWqouR!vkH;dnnZBoYng(Ku{OHQmoP?cx;>{dviSN`zuP&-nDwWvxJ<J-=m~tt#b{G9F7qsu=;zSEw$2BPb`C8hcMg{*C(Y<MW%iq@AcJyYn`v%FX73UG<;GI_N@EKteOxP(OE);t!FH9=o(FU^N0clz<xU2I0))+70goZ+w3*iX#y=mriASF!5GM8q0;AE0fqVuiabYL^U26E$>AglS-9w|8G%rs5Jnw$$bv-=_ZZZ&0cI17b6I!#MGDdEN^UfF;Y^#4Vl*Xc3^^-^UGGGbRaT(9&Xr$wiZaxGYOI#C_*x?yVY|C=d#E1+6bZJFIGaIxGxjsXTv(P*N!@Y9VFw?H66_2uqCog4YrQ2maSN>dp+Yzh1`Ah<OX7=ay+vP-C6z2W|JZebazbP)lsHzSDu-~Nf*1#?xmce*Yd3pkTF@P3UFm?-c%yUk{yk;9Usx{&bV(vk0N_H9nN^4><3uj?(Q(uuq6>2`|&pC(_(1R3__<kM2NaL!1vl4g^Oi;eGV<Q3#Zrcb`c@n<(rh{NPywWDT#~pd(1s#C6h)M*PE~Mad>&X7E+e}jnp2$vDlM!kIf0?=@J;s<h!eb=Hg7A&QbuETRVHFjAQU!&+4g0axA;{or6-Uo;2)R{*{e@&hW1dMEA~$OFF;IQu>P`YW_IK`AN}3gU+nlJ9TnSjWy>*WD;|SPDg6U@v;ch=dr1qtEbmn||pM2(!rEoa!HJ^jfniZ4imEE3%ouJ2i8`?TZbkYPeO+*1?BR!~+A--_jiqBWO*QSzFUk1(zEV#TVb=4Ap6`;geT(Me>+X>u6R9FYYILhSYzV-4025k)j>aZT79*<q>2=^Y4*><pEj#ORqaeX(d&i&r~j_L>aJZ{owarEhRDFIbIIc-|-<IR(-Fr{pGp<$wD$;FALrNu3KP-x{lk3~gyZ59!X2vF8x^3QBg<J>93Wo&}Bd#5>Ej^rLgRrLq-n0+VfIjs+0Ev1`GsXGDl4}RBCK3#xl2<5AJur+&}RET@X2VA9CI&9#}1i~tdwXfZoEtf8)KUo;}%G?SJ#GRPwDaLY=t!GN^_bo6yg0r2zv{e9EZ&+;ytK)q5$^nu?O9EAZG<=EV_Xb-YPHuh=H*PUo!x;8J=Puf+I?*~HtB})#y{plCHM$1ZY5Ry7rc_UyPg|;KT86(2wEWt@38$8IXJeddDi}}4r7xZeVZDoLM}dzWAk<J{n|ufkD=$8i#1BW(Q%0I8O)@m{Ffiebhe;F5<51&tAV>8$l%82!zm9A%3e>-IzYG|#y*bB#hcalq#hEq?=lP2doeA#9FIy1zP>f4Bu^pqRx{=@d!TZx;S1netZtcZr;z_y;3`8TqsbTwW;5mcnuD%Vm4avV01jvAONd03TwA7W>mWCuJIcHbBu`f#VWLqOM53MHFgaCPvM%9dAX@I^yK*@^gZ4?)VCq;bO9&uG%Ce^ik^W|4GYb9$q%tBC-f4zLdF%Z+In?LV>E2sBdg*Oh81#*I9Kt;GVC*^(mFxLOi2M{-_c)kpY`hC7}#6@Z~jeR=*PTN4vxLVfODPZ0^&^pFOirm3yzdPFkP_<Dl{mNOCd)`4$zyiST_9-(rLyr~Y+!Q{adH`MIc?-`dmNEyFxGdCQ7R@7QuZbP{WakC#y>VhFdpI@ynvH2GSOVW!Pnk@`UrmWx?vN=5QF;N9h`7{;nSWI#OUSKusyBSG&Wy+y*&nfJ^x#ydj8T!R$>aZ=7ypL>4iW')))
+import os,json
+from http.client import HTTPConnection as H
+from urllib.parse import urlsplit as U
+
+def main():
+ B=int(os.environ.get("CK_BUDGET","20000"))
+ X=[(i%4*2+(i>>2&1),i>>2)for i in range(32)]
+ I={(x,y):y*4+(x>>1)for y in range(8)for x in range(8)if(x+y)%2==0}
+ N=[tuple((dx,dy,I.get((x+dx,y+dy)),I.get((x+2*dx,y+2*dy)))for dx in(-1,1)for dy in(-1,1))for x,y in X]
+ TB=[tuple((a,c)for dx,dy,a,c in n if a!=None and dy>0)for n in N]
+ TW=[tuple((a,c)for dx,dy,a,c in n if a!=None and dy<0)for n in N]
+ TK=[tuple((a,c)for dx,dy,a,c in n if a!=None)for n in N]
+ A=(0,2,5,9,14,20,27,35)
+ def gen(b,s):
+  C=[];P=[]
+  for i in range(32):
+   p=b[i]
+   if p*s<=0:continue
+   k=abs(p)==2;r=7 if p>0 else 0
+   for a,c in TK[i] if k else(TB[i] if p>0 else TW[i]):
+    if c!=None and b[a]*p<0 and b[c]==0:
+     n=b[:];n[i]=0;n[a]=0;t=X[c][1]==r
+     v=(2 if p>0 else -2)if(not k and t)else p
+     n[c]=v
+     if t:C.append((n,(i,c),1))
+     else:
+      q=ch(n,c,p,(i,c),k)
+      C+=q if q else[(n,(i,c),1)]
+    elif b[a]==0:
+     n=b[:];n[i]=0
+     n[a]=(2 if p>0 else -2)if(not k and X[a][1]==r)else p
+     P.append((n,(i,a),0))
+  return C or P
+ def ch(n,i,p,t,k):
+  o=[]
+  for a,c in TK[i]if k else(TB[i]if p>0 else TW[i]):
+   if c==None or n[a]*p>=0 or n[c]!=0:continue
+   m=n[:];m[i]=0;m[a]=0;t2=X[c][1]==(7 if p>0 else 0)
+   m[c]=(2 if p>0 else -2)if(not k and t2)else p
+   if t2:o.append((m,t+(c,),1))
+   else:
+    q=ch(m,c,p,t+(c,),k)
+    o+=q if q else[(m,t+(c,),1)]
+  return o
+ def ev(b,s):
+  v=0;m=0;z=0
+  for i in range(32):
+   p=b[i]
+   if p==0:continue
+   x,y=X[i];z+=1
+   if abs(p)==2:
+    w=169+(8 if 1<=x<=6 and 1<=y<=6 else 0)-(10 if x in(0,7)else 0)
+   else:
+    y2=y if p>0 else 7-y
+    w=100+A[y2]+(10 if y2==0 else 0)-(9 if x in(0,7)else 5 if 2<=y2<=4 else 0)
+   if p>0:m+=1;v+=w
+   else:m-=1;v-=w
+  return (v+m*(24-z)//5+3)*s
+ T={};K={};HS={};NN=[0,0]
+ def ab(b,s,d,a,be,q,pl):
+  NN[0]+=1
+  if NN[0]>NN[1]:raise X0
+  if q>=40:return 0
+  k=(tuple(b),s);e=T.get(k);tm=None
+  if e:
+   tm=e[3]
+   if e[0]>=d:
+    f,v=e[1],e[2]
+    if f==0:return v
+    if f==1 and v>=be:return v
+    if f==2 and v<=a:return v
+  ms=gen(b,s)
+  if not ms:return -8000+pl
+  c0=ms[0][2]
+  if d<=0 and not c0:return ev(b,s)
+  if len(ms)==1:
+   n,t,c=ms[0]
+   return -ab(n,-s,d if c else d-1,-be,-a,1 if c else q+1,pl+1)
+  km=K.get(pl);o=[]
+  for n,t,c in ms:
+   v=100*c+(len(t) if c else 0)
+   v+=5000 if t==tm else 400 if t==km else HS.get(t,0)
+   o.append((v,n,t,c))
+  o.sort(key=lambda z:-z[0])
+  be0=a;f3=True;bv=-99999;bm=None
+  for v0,n,t,c in o:
+   if f3:
+    v=-ab(n,-s,d-1,-be,-a,0 if c else q+1,pl+1);f3=False
+   else:
+    v=-ab(n,-s,d-1,-a-1,-a,0 if c else q+1,pl+1)
+    if a<v<be:v=-ab(n,-s,d-1,-be,-a,0 if c else q+1,pl+1)
+   if v>bv:
+    bv=v;bm=t
+    if v>a:
+     a=v
+     if a>=be:
+      if not c:K[pl]=t;HS[t]=HS.get(t,0)+d*d
+      break
+  T[k]=(d,0 if be0<bv<be else(1 if bv>=be else 2),bv,bm)
+  return bv
+ def best(b,s,nc):
+  NN[0]=0;NN[1]=B
+  ms=gen(b,s)
+  if len(ms)==1:return ms[0][1]
+  e=T.get((tuple(b),s))
+  if e and e[3]:ms=[m for m in ms if m[1]==e[3]]+[m for m in ms if m[1]!=e[3]]
+  bt=ms[0][1]
+  for d in range(1,40):
+   try:
+    a=-99999;cur=None
+    for n,t,c in ms:
+     NN[0]+=1
+     if NN[0]>NN[1]:raise X0
+     v=-ab(n,-s,d-1,-99999,-a,1 if c else nc+1,1)
+     if v>a:a=v;cur=(n,t,c)
+    bt=cur[1];ms=[cur]+[m for m in ms if m[1]!=cur[1]]
+   except X0:break
+  return bt
+ u=U(os.environ["MAKEFUN_ENV_URL"]);c=H(u.hostname,u.port)
+ def po(p,o):
+  c.request("POST",p,json.dumps(o),{"content-type":"application/json"})
+  return json.loads(c.getresponse().read())
+ F="abcdefgh"
+ while 1:
+  g=po("/game",{})
+  if g.get("status")=="done":break
+  while g.get("status")=="your_move":
+   f=g["position"].split();b=[{"b":1,"B":2,"w":-1,"W":-2}.get(y,0)for y in f[0]]
+   s=1 if f[1]=="b"else -1
+   T.clear();K.clear();HS.clear()
+   t=best(b,s,int(f[2]))
+   v="".join(F[X[i][0]]+str(X[i][1]+1)for i in t)
+   g=po("/move",{"game":g["game"],"move":v if v in g["legal_moves"]else g["legal_moves"][0]})
+class X0(Exception):pass
+if os.environ.get("MAKEFUN_ENV_URL"):main()
